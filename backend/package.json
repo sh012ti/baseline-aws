@@ -1,0 +1,20 @@
+{
+    "name": "@baseline-aws/backend",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Lambda function handlers and business logic",
+    "scripts": {
+        "build": "tsc",
+        "watch": "tsc -w",
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:coverage": "jest --coverage",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "clean": "rimraf dist"
+    },
+    "devDependencies": {},
+    "dependencies": {}
+}

@@ -1,0 +1,26 @@
+{
+    "name": "@baseline-aws/infrastructure",
+    "version": "0.1.0",
+    "private": true,
+    "description": "AWS CDK infrastructure stacks",
+    "scripts": {
+        "build": "tsc",
+        "watch": "tsc -w",
+        "test": "jest",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "cdk": "cdk",
+        "synth": "cdk synth",
+        "deploy": "cdk deploy --all --require-approval broadening --profile dev",
+        "deploy:dev": "cdk deploy --all --require-approval broadening --profile dev --context env=dev",
+        "deploy:staging": "cdk deploy --all --require-approval broadening --profile dev --context env=staging",
+        "deploy:prod": "cdk deploy --all --require-approval broadening --profile dev --context env=prod",
+        "destroy": "cdk destroy --all --profile dev",
+        "diff": "cdk diff --profile dev",
+        "clean": "rimraf cdk.out dist"
+    },
+    "devDependencies": {},
+    "dependencies": {}
+}

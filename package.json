@@ -1,0 +1,43 @@
+{
+  "name": "baseline-aws",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Baseline secure serverless web application on AWS",
+  "workspaces": [
+    "infrastructure",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "lint:fix": "npm run lint:fix --workspaces --if-present",
+    "format": "npm run format --workspaces --if-present",
+    "format:check": "npm run format:check --workspaces --if-present",
+
+    "cdk": "npm run cdk --workspace=infrastructure --",
+    "synth": "npm run synth --workspace=infrastructure",
+    "deploy": "npm run deploy --workspace=infrastructure",
+    "deploy:dev": "npm run deploy:dev --workspace=infrastructure",
+    "deploy:staging": "npm run deploy:staging --workspace=infrastructure",
+    "deploy:prod": "npm run deploy:prod --workspace=infrastructure",
+    "destroy": "npm run destroy --workspace=infrastructure",
+    "diff": "npm run diff --workspace=infrastructure",
+
+    "backend:build": "npm run build --workspace=backend",
+    "backend:test": "npm run test --workspace=backend",
+
+    "frontend:dev": "npm run dev --workspace=frontend",
+    "frontend:build": "npm run build --workspace=frontend",
+    "frontend:test": "npm run test --workspace=frontend",
+
+    "clean": "npm run clean --workspaces --if-present && rimraf node_modules"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  },
+  "author": "sh012ti",
+  "license": "MIT"
+}
