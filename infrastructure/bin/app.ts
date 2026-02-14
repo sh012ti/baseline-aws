@@ -2,6 +2,7 @@
 import "source-map-support/register";
 import * as cdk from "aws-cdk-lib";
 import { AuthStack } from "../lib/auth-stack";
+import { DatabaseStack } from "../lib/database-stack";
 
 const app = new cdk.App();
 
@@ -21,6 +22,15 @@ new AuthStack(app, `Baseline-Auth-${envName}`, {
     env: awsEnv,
     envName,
     description: `Baseline AWS — Cognito authentication (${envName})`,
+});
+
+// ---------------------------------------------------------------
+// Database Stack
+// ---------------------------------------------------------------
+new DatabaseStack(app, `Baseline-Database-${envName}`, {
+    env: awsEnv,
+    envName,
+    description: `Baseline AWS — DynamoDB tables (${envName})`,
 });
 
 app.synth();
